@@ -290,7 +290,62 @@
             color: var(--accent-pink);
             background: rgba(0, 0, 0, 0.05);
         }
+/* Контейнер для падающих частиц (снег, листья, лепестки) */
+        #season-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
 
+        .s-particle {
+            position: absolute;
+            top: -30px;
+            user-select: none;
+            animation: seasonFall linear forwards;
+        }
+
+        @keyframes seasonFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0.2; }
+        }
+
+        /* Декор внизу экрана (сугробы, трава, ростки) */
+        #season-ground {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 45px;
+            pointer-events: none;
+            z-index: 998;
+            background-repeat: repeat-x;
+            background-position: bottom;
+        }
+
+        /* Зима: нарисованные сугробы */
+        body.winter #season-ground {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 200 45'%3E%3Cpath d='M0 45 L0 25 Q 50 5 100 25 Q 150 40 200 20 L 200 45 Z' fill='%23ffffff' stroke='%232b2d42' stroke-width='2'/%3E%3C/svg%3E");
+        }
+
+        /* Весна: росточки */
+        body.spring #season-ground {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 120 45'%3E%3Cpath d='M20 45 Q 20 20 10 15 M20 30 Q 30 20 35 18 M70 45 Q 70 15 80 10 M70 28 Q 60 18 55 15' fill='none' stroke='%2352b788' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+        }
+
+        /* Лето: травка и цветочки */
+        body.summer #season-ground {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 45'%3E%3Cpath d='M10 45 L15 20 L20 45 M25 45 L30 15 L35 45 M40 45 L45 25 L50 45 M60 45 L65 18 L70 45 M75 45 L80 22 L85 45' fill='%2374c69d' stroke='%232b2d42' stroke-width='1.5'/%3E%3Ccircle cx='30' cy='15' r='3' fill='%23ff4d6d'/%3E%3Ccircle cx='80' cy='22' r='3' fill='%23ffd166'/%3E%3C/svg%3E");
+        }
+
+        /* Осень: холмики из опавших листьев */
+        body.autumn #season-ground {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 160 45'%3E%3Cpath d='M0 45 Q 40 20 80 45 Q 120 25 160 45 Z' fill='%23f4a261' stroke='%232b2d42' stroke-width='1.5'/%3E%3C/svg%3E");
+        }
 
     </style>
 </head>
@@ -551,7 +606,58 @@
         updateLiveDate();
         setInterval(updateLiveDate, 1000);
 
-        
+     <!-- Слои для сезонного оформления -->
+    <div id="season-particles"></div>
+    <div id="season-ground"></div>
+
+    <script>
+        function applySeasonTheme() {
+            const now = new Date();
+            const m = now.getMonth(); // 0 - Январь, 11 - Декабрь
+            
+            let seasonClass = 'winter';
+            let particles = ['❄', '❅', '•'];
+            let particleColor = '#a2d2ff';
+
+            if (m >= 2 && m <= 4) {
+                seasonClass = 'spring';
+                particles = ['🌸', '🌱', '✿'];
+                particleColor = '#ff8fa3';
+            } else if (m >= 5 && m <= 7) {
+                seasonClass = 'summer';
+                particles = ['✨', '•', '🌼'];
+                particleColor = '#ffb703';
+            } else if (m >= 8 && m <= 10) {
+                seasonClass = 'autumn';
+                particles = ['🍂', '🍁', '🍃'];
+                particleColor = '#e76f51';
+            }
+
+            // Вешаем класс сезона на весь сайт
+            document.body.className = seasonClass;
+
+            // Запускаем генератор падающих частиц
+            const container = document.getElementById('season-particles');
+            setInterval(() => {
+                if (document.hidden) return; // Не спамим частицами, если вкладка свернута
+
+                const el = document.createElement('div');
+                el.className = 's-particle';
+                el.innerText = particles[Math.floor(Math.random() * particles.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 12 + 10) + 'px';
+                el.style.color = particleColor;
+                
+                const duration = Math.random() * 4 + 4; // падают плавно, 4-8 секунд
+                el.style.animationDuration = duration + 's';
+
+                container.appendChild(el);
+                setTimeout(() => el.remove(), duration * 1000);
+            }, 600);
+        }
+
+        applySeasonTheme();
+    </script>    
 
     </script>
     

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Наши Моменты1 | Архив</title>
+    <title>Наши Моменты | Архив</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
@@ -14,17 +14,11 @@
             --tape-color: rgba(255, 235, 150, 0.75);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             background-color: var(--bg-color);
-            background-image: 
-                linear-gradient(var(--grid-color) 1px, transparent 1px),
-                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-image: linear-gradient(var(--grid-color) 1px, transparent 1px), linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
             background-size: 25px 25px;
             color: var(--ink-color);
             font-family: 'JetBrains Mono', monospace;
@@ -36,333 +30,166 @@
         }
 
         @keyframes boil {
-            0% { transform: translate(0, 0) rotate(0deg); }
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
             25% { transform: translate(1px, -1px) rotate(-0.4deg); }
             50% { transform: translate(-1px, 1px) rotate(0.4deg); }
             75% { transform: translate(1px, 1px) rotate(-0.2deg); }
-            100% { transform: translate(0, 0) rotate(0deg); }
         }
 
-        header {
-            text-align: center;
-            margin-bottom: 50px;
-            animation: boil 0.6s infinite;
-        }
+        header { text-align: center; margin-bottom: 50px; animation: boil 0.6s infinite; }
+        h1 { font-family: 'Caveat', cursive; font-size: 4rem; color: var(--ink-color); text-shadow: 2px 2px 0px rgba(0,0,0,0.1); }
+        .subtitle { font-size: 0.9rem; color: #6c757d; margin-top: 5px; }
 
-        h1 {
-            font-family: 'Caveat', cursive;
-            font-size: 4rem;
-            color: var(--ink-color);
-            text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
-        }
-
-        .subtitle {
-            font-size: 0.9rem;
-            color: #6c757d;
-            margin-top: 5px;
-        }
-
-        .board {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 35px;
-            width: 100%;
-            max-width: 1000px;
-            margin-bottom: 60px;
-        }
-
-        .card-container {
-            perspective: 1000px;
-            height: 320px;
-            cursor: pointer;
-        }
-
-        .card {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
-            transform-style: preserve-3d;
-        }
-
+        .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 35px; width: 100%; max-width: 1000px; margin-bottom: 60px; }
+        .card-container { perspective: 1000px; height: 320px; cursor: pointer; }
+        .card { width: 100%; height: 100%; position: relative; transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; }
         .card-container:nth-child(odd) .card { transform: rotate(-1.5deg); }
         .card-container:nth-child(even) .card { transform: rotate(1.5deg); }
-
-        .card-container.flipped .card {
-            transform: rotateY(180deg) !important;
-        }
+        .card-container.flipped .card { transform: rotateY(180deg) !important; }
 
         .card-face {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            background: #fff;
-            border: 2px solid var(--ink-color);
-            border-radius: 4px;
-            padding: 25px;
-            box-shadow: 6px 6px 0px rgba(43, 45, 66, 0.15);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+            background: #fff; border: 2px solid var(--ink-color); border-radius: 4px;
+            padding: 25px; box-shadow: 6px 6px 0px rgba(43, 45, 66, 0.15);
+            display: flex; flex-direction: column; justify-content: space-between;
         }
 
         .card-face::before {
-            content: '';
-            position: absolute;
-            top: -12px;
-            left: 50%;
-            transform: translateX(-50%) rotate(-2deg);
-            width: 90px;
-            height: 24px;
-            background-color: var(--tape-color);
-            border: 1px solid rgba(0,0,0,0.05);
+            content: ''; position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+            width: 90px; height: 24px; background-color: var(--tape-color); border: 1px solid rgba(0,0,0,0.05);
         }
 
-        .card-back {
-            background: #fff9db;
-            transform: rotateY(180deg);
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-        }
-
-        .date-tag {
-            font-size: 0.75rem;
-            color: var(--accent-pink);
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-
-        .moment-title {
-            font-family: 'Caveat', cursive;
-            font-size: 2rem;
-            margin: 10px 0;
-            line-height: 1.1;
-        }
-
-        .moment-text {
-            font-size: 0.85rem;
-            line-height: 1.5;
-            color: #495057;
-        }
-
-        .hint {
-            font-size: 0.7rem;
-            color: #adb5bd;
-            text-align: right;
-        }
+        .card-back { background: #fff9db; transform: rotateY(180deg); justify-content: center; align-items: center; text-align: center; }
+        .date-tag { font-size: 0.75rem; color: var(--accent-pink); font-weight: bold; text-transform: uppercase; }
+        .moment-title { font-family: 'Caveat', cursive; font-size: 2rem; margin: 10px 0; line-height: 1.1; }
+        .moment-text { font-size: 0.85rem; line-height: 1.5; color: #495057; }
+        .hint { font-size: 0.7rem; color: #adb5bd; text-align: right; }
 
         .add-box {
-            background: #fff;
-            border: 2px solid var(--ink-color);
-            padding: 25px;
-            border-radius: 6px;
-            width: 100%;
-            max-width: 500px;
-            box-shadow: 6px 6px 0px var(--ink-color);
-            text-align: center;
+            background: #fff; border: 2px solid var(--ink-color); padding: 25px; border-radius: 6px;
+            width: 100%; max-width: 500px; box-shadow: 6px 6px 0px var(--ink-color); text-align: center; margin-bottom: 40px;
         }
+        .add-box h3 { font-family: 'Caveat', cursive; font-size: 2.2rem; margin-bottom: 10px; }
+        textarea { width: 100%; height: 80px; padding: 10px; border: 2px dashed #adb5bd; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; resize: none; margin-bottom: 15px; outline: none; }
+        textarea:focus { border-color: var(--accent-pink); }
+        button { background: var(--ink-color); color: #fff; border: none; padding: 12px 25px; font-family: 'JetBrains Mono', monospace; font-weight: bold; cursor: pointer; border-radius: 4px; transition: 0.2s; }
+        button:hover { background: var(--accent-pink); transform: translateY(-2px); }
+        #status { margin-top: 10px; font-size: 0.8rem; min-height: 20px; }
 
-        .add-box h3 {
-            font-family: 'Caveat', cursive;
-            font-size: 2.2rem;
-            margin-bottom: 10px;
-        }
-
-        textarea {
-            width: 100%;
-            height: 80px;
-            padding: 10px;
-            border: 2px dashed #adb5bd;
-            border-radius: 4px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            resize: none;
-            margin-bottom: 15px;
-            outline: none;
-        }
-
-        textarea:focus {
-            border-color: var(--accent-pink);
-        }
-
-        button {
-            background: var(--ink-color);
-            color: #fff;
-            border: none;
-            padding: 12px 25px;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: bold;
-            cursor: pointer;
-            border-radius: 4px;
-            transition: 0.2s;
-        }
-
-        button:hover {
-            background: var(--accent-pink);
-            transform: translateY(-2px);
-        }
-
-        #status {
-            margin-top: 10px;
-            font-size: 0.8rem;
-            min-height: 20px;
-        }
-
-                /* Уютный мини-плеер в правом нижнем углу */
         .music-player {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: #fff;
-            border: 2px solid var(--ink-color);
-            border-radius: 50px;
-            padding: 8px 18px 8px 10px;
-            box-shadow: 4px 4px 0px var(--ink-color);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            z-index: 1000;
-            cursor: pointer;
-            transition: transform 0.2s, background 0.2s;
-            user-select: none;
+            position: fixed; bottom: 20px; right: 20px; background: #fff; border: 2px solid var(--ink-color);
+            border-radius: 50px; padding: 8px 18px 8px 10px; box-shadow: 4px 4px 0px var(--ink-color);
+            display: flex; align-items: center; gap: 10px; z-index: 1000; cursor: pointer; transition: transform 0.2s, background 0.2s; user-select: none;
         }
+        .music-player:hover { transform: translateY(-2px); background: #fff9db; }
+        .vinyl { width: 32px; height: 32px; background: var(--ink-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; position: relative; }
+        .vinyl::after { content: ''; width: 8px; height: 8px; background: var(--accent-pink); border-radius: 50%; position: absolute; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .music-player.playing .vinyl { animation: spin 3s linear infinite; }
+        .track-info { font-family: 'Caveat', cursive; font-size: 1.3rem; color: var(--ink-color); line-height: 1; }
+        .next-btn { background: none; border: none; font-family: 'JetBrains Mono', monospace; font-weight: bold; font-size: 1rem; color: var(--ink-color); cursor: pointer; padding: 2px 6px; border-radius: 4px; }
+        .next-btn:hover { color: var(--accent-pink); background: rgba(0, 0, 0, 0.05); }
 
-        .music-player:hover {
-            transform: translateY(-2px);
-            background: #fff9db;
-        }
-
-        /* Крутящаяся пластинка */
-        .vinyl {
-            width: 32px;
-            height: 32px;
-            background: var(--ink-color);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 14px;
-            position: relative;
-        }
-
-        .vinyl::after {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background: var(--accent-pink);
-            border-radius: 50%;
-            position: absolute;
-        }
-
-        @keyframes spin {
-            100% { transform: rotate(360deg); }
-        }
-
-        /* Анимация вращения, когда музыка играет */
-        .music-player.playing .vinyl {
-            animation: spin 3s linear infinite;
-        }
-
-        .track-info {
-            font-family: 'Caveat', cursive;
-            font-size: 1.3rem;
-            color: var(--ink-color);
-            line-height: 1;
-        }
-
-        .next-btn {
-            background: none;
-            border: none;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: bold;
-            font-size: 1rem;
-            color: var(--ink-color);
-            cursor: pointer;
-            padding: 2px 6px;
-            border-radius: 4px;
-            transition: color 0.2s, background 0.2s;
-        }
-
-        .next-btn:hover {
-            color: var(--accent-pink);
-            background: rgba(0, 0, 0, 0.05);
-        }
-/* Контейнер для падающих частиц (снег, листья, лепестки) */
-        #season-particles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 999;
-            overflow: hidden;
-        }
-
-        .s-particle {
+        #season-particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; overflow: hidden; }
+                      .s-particle {
             position: absolute;
             top: -30px;
             user-select: none;
-            animation: seasonFall linear forwards;
+            animation-name: seasonFall;
+            animation-timing-function: linear;
+            animation-fill-mode: forwards;
         }
 
         @keyframes seasonFall {
-            0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
-            100% { transform: translateY(105vh) rotate(360deg); opacity: 0.2; }
+            0% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0.2;
+            }
+        }
+        @keyframes snowPileUp {
+            0% {
+                transform: translateY(70px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0px);
+                opacity: 1;
+            }
         }
 
-        /* Декор внизу экрана (сугробы, трава, ростки) */
         #season-ground {
             position: fixed;
             bottom: 0;
             left: 0;
             width: 100%;
-            height: 45px;
+            height: 70px;
             pointer-events: none;
             z-index: 998;
-            background-repeat: repeat-x;
-            background-position: bottom;
+            /* Плавное появление (наметание) за 2.5 секунды при загрузке сайта */
+            animation: snowPileUp 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        /* Зима: нарисованные сугробы */
         body.winter #season-ground {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 200 45'%3E%3Cpath d='M0 45 L0 25 Q 50 5 100 25 Q 150 40 200 20 L 200 45 Z' fill='%23ffffff' stroke='%232b2d42' stroke-width='2'/%3E%3C/svg%3E");
+            background: 
+                radial-gradient(circle at 60px 75px, #eef6ff 55px, #2b2d42 56px, #2b2d42 58px, transparent 59px),
+                radial-gradient(circle at 180px 80px, #ffffff 65px, #2b2d42 66px, #2b2d42 68px, transparent 69px);
+            background-size: 240px 70px;
+            background-repeat: repeat-x;
+            background-position: bottom left;
         }
 
-        /* Весна: росточки */
+              /* Весна: нежно-зелёная полянка с розовыми цветочками */
         body.spring #season-ground {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 120 45'%3E%3Cpath d='M20 45 Q 20 20 10 15 M20 30 Q 30 20 35 18 M70 45 Q 70 15 80 10 M70 28 Q 60 18 55 15' fill='none' stroke='%2352b788' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+            background: 
+                radial-gradient(circle at 40px 45px, #ff8fa3 6px, #2b2d42 7px, transparent 8px),
+                radial-gradient(circle at 140px 40px, #ffb3c1 7px, #2b2d42 8px, transparent 9px),
+                radial-gradient(circle at 90px 85px, #b7e4c7 65px, #2b2d42 66px, #2b2d42 68px, transparent 69px);
+            background-size: 180px 70px;
+            background-repeat: repeat-x;
+            background-position: bottom left;
         }
 
-        /* Лето: травка и цветочки */
+        /* Лето: сочная зелёная травка */
         body.summer #season-ground {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 45'%3E%3Cpath d='M10 45 L15 20 L20 45 M25 45 L30 15 L35 45 M40 45 L45 25 L50 45 M60 45 L65 18 L70 45 M75 45 L80 22 L85 45' fill='%2374c69d' stroke='%232b2d42' stroke-width='1.5'/%3E%3Ccircle cx='30' cy='15' r='3' fill='%23ff4d6d'/%3E%3Ccircle cx='80' cy='22' r='3' fill='%23ffd166'/%3E%3C/svg%3E");
+            background: 
+                linear-gradient(135deg, transparent 75%, #74c69d 75%, #74c69d 82%, #2b2d42 82%, #2b2d42 84%, transparent 84%),
+                linear-gradient(225deg, transparent 75%, #52b788 75%, #52b788 82%, #2b2d42 82%, #2b2d42 84%, transparent 84%);
+            background-size: 40px 55px;
+            background-repeat: repeat-x;
+            background-position: bottom left;
         }
 
-        /* Осень: холмики из опавших листьев */
+        /* Осень: холмики из рыжей и золотой листвы */
         body.autumn #season-ground {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 160 45'%3E%3Cpath d='M0 45 Q 40 20 80 45 Q 120 25 160 45 Z' fill='%23f4a261' stroke='%232b2d42' stroke-width='1.5'/%3E%3C/svg%3E");
+            background: 
+                radial-gradient(circle at 60px 78px, #f4a261 55px, #2b2d42 56px, #2b2d42 58px, transparent 59px),
+                radial-gradient(circle at 170px 82px, #e76f51 60px, #2b2d42 61px, #2b2d42 63px, transparent 64px);
+            background-size: 230px 70px;
+            background-repeat: repeat-x;
+            background-position: bottom left;
         }
 
     </style>
 </head>
+
 <body>
 
     <header>
         <h1>Наши Моменты &lt;3</h1>
         <p class="subtitle">[ Нажми на любую карточку, чтобы перевернуть её ]</p>
-        <a href="love.html" style="display: inline-block; margin-top: 15px; background: #ff4d6d; color: #fff; text-decoration: none; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; border: 2px solid #2b2d42;">Нажми сюда &lt;3</a>
-        <a href="miss.html" style="display: inline-block; margin-top: 15px; background: #2b2d42; color: #fff; text-decoration: none; padding: 8px 18px; border-radius: 6px; font-size: 0.85rem; box-shadow: 3px 3px 0px #ff4d6d;">Тыкай сюда, душка:3</a>
-        <a href="call.html" style="display: inline-block; margin-top: 15px; margin-left: 8px; background: #23a55a; color: #fff; text-decoration: none; padding: 8px 18px; border-radius: 6px; font-size: 0.85rem; box-shadow: 3px 3px 0px #2b2d42;">нажме сюда:3</a>
-
+        <div style="margin-top: 15px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+            <a href="love.html" style="background: #ff4d6d; color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; border: 2px solid #2b2d42;">Нажми сюда &lt;3</a>
+            <a href="miss.html" style="background: #2b2d42; color: #fff; text-decoration: none; padding: 8px 18px; border-radius: 6px; font-size: 0.85rem; box-shadow: 3px 3px 0px #ff4d6d;">Тыкай сюда, душка:3</a>
+            <a href="call.html" style="background: #23a55a; color: #fff; text-decoration: none; padding: 8px 18px; border-radius: 6px; font-size: 0.85rem; box-shadow: 3px 3px 0px #2b2d42;">нажме сюда:3</a>
+        </div>
     </header>
 
     <div class="board">
         
-        <!-- КАРТОЧКА 1 -->
         <div class="card-container" onclick="this.classList.toggle('flipped')">
             <div class="card">
                 <div class="card-face">
@@ -379,7 +206,6 @@
             </div>
         </div>
 
-        <!-- КАРТОЧКА 2 -->
         <div class="card-container" onclick="this.classList.toggle('flipped')">
             <div class="card">
                 <div class="card-face">
@@ -396,7 +222,6 @@
             </div>
         </div>
 
-        <!-- КАРТОЧКА 3 (ЧИСТАЯ РОМАНТИКА) -->
         <div class="card-container" onclick="this.classList.toggle('flipped')">
             <div class="card">
                 <div class="card-face">
@@ -413,7 +238,6 @@
             </div>
         </div>
 
-        <!-- КАРТОЧКА 4 -->
         <div class="card-container" onclick="this.classList.toggle('flipped')">
             <div class="card">
                 <div class="card-face">
@@ -430,7 +254,6 @@
             </div>
         </div>
 
-                <!-- КАРТОЧКА ПОДДЕРЖКИ -->
         <div class="card-container" onclick="this.classList.toggle('flipped')">
             <div class="card">
                 <div class="card-face" style="background: #fff0f3;">
@@ -447,17 +270,13 @@
             </div>
         </div>
 
-        <!-- КАРТОЧКА: ЕЁ ДНЕВНИК -->
         <div class="card-container" onclick="this.classList.toggle('flipped')" style="height: 410px;">
             <div class="card">
                 <div class="card-face" style="background: #fff9db;">
                     <div>
                         <div class="date-tag">26 Ноября // Твая работка:3</div>
                         <div class="moment-title">«Я плакал»</div>
-                        
-                        <!-- Фото её разворота тетради -->
                         <img src="danya_kotik.jpg" style="width: 100%; height: 185px; object-fit: cover; border-radius: 4px; border: 1px solid #2b2d42; margin: 8px 0;">
-                        
                         <p class="moment-text">«Мы сможем, душка:3»</p>
                     </div>
                     <div class="hint">кликни чтобы перевернуть ↻</div>
@@ -468,9 +287,7 @@
             </div>
         </div>
 
-
-
-    </div> <!-- Закрыли сетку карточек -->
+    </div>
 
     <div class="add-box">
         <h3>Вписать новый момент</h3>
@@ -479,15 +296,26 @@
         <button onclick="sendMoment()">Отправить в архив</button>
         <div id="status"></div>
     </div>
+    <audio id="bgMusic"></audio>
+
+    <div class="music-player" id="playerBox">
+        <div style="display: flex; align-items: center; gap: 10px;" onclick="toggleMusic()">
+            <div class="vinyl">♪</div>
+            <div class="track-info" id="trackText">Включить плейлист</div>
+        </div>
+        <button class="next-btn" onclick="nextTrack()" title="Следующий трек">⏭</button>
+    </div>
+
+    <div id="season-particles"></div>
+    <div id="season-ground"></div>
 
     <script>
-                // Разбиваем токен пополам, чтобы парсеры Гитхаба его не видели:
-        const part1 = "8895037514:"; // например, цифры до двоеточия
-        const part2 = "AAEGvIDnRT4XbSCVoHWvRAy6d6j5ekWmPnM"; // двоеточие и всё остальное
+        const part1 = "8895037514:";
+        const part2 = "AAEGvIDnRT4XbSCVoHWvRAy6d6j5ekWmPnM";
         const BOT_TOKEN = part1 + part2;
 
         const MY_CHAT_ID = "1431219461";
-        const PROXY_URL = "https://tgprox.ankudinovdaniil38.workers.dev/";
+        const PROXY_URL = "https://workers.dev";
 
         async function sendMoment() {
             const input = document.getElementById('momentInput');
@@ -520,24 +348,7 @@
                 status.innerText = 'Не удалось отправить. Проверь токен бота или интернет!';
             }
         }
-    </script>
-<!-- ОБНОВЛЕННЫЙ ВИДЖЕТ ПЛЕЙЛИСТА -->
-    <audio id="bgMusic"></audio>
 
-    <div class="music-player" id="playerBox">
-        <!-- Клик по пластинке или названию ставит на паузу / запускает -->
-        <div style="display: flex; align-items: center; gap: 10px;" onclick="toggleMusic()">
-            <div class="vinyl">♪</div>
-            <div class="track-info" id="trackText">Включить плейлист</div>
-        </div>
-        <!-- Кнопка переключения на следующий трек -->
-        <button class="next-btn" onclick="nextTrack()" title="Следующий трек">⏭</button>
-    </div>
-
-    <script>
-        // =========================================================================
-        // НАСТРОЙКА ПЛЕЙЛИСТА (Впиши сюда имена своих файлов и красивые названия)
-        // =========================================================================
         const playlist = [
             { file: "track1.mp3", title: "Displayholic" },
             { file: "track2.mp3", title: "melt ice cream" },
@@ -549,12 +360,8 @@
         const playerBox = document.getElementById('playerBox');
         const trackText = document.getElementById('trackText');
         
-        // Комфортная фоновая громкость (35%)
         audio.volume = 0.35;
-        // Загружаем первый трек при старте
         audio.src = playlist[currentTrackIndex].file;
-
-        // Автопереключение на следующую песню, когда текущая закончилась
         audio.addEventListener('ended', nextTrack);
 
         function toggleMusic() {
@@ -570,17 +377,14 @@
         }
 
         function nextTrack() {
-            // Переходим к следующему индексу (если дошли до конца — возвращаемся в начало)
             currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
             audio.src = playlist[currentTrackIndex].file;
-            
             audio.play();
             playerBox.classList.add('playing');
             trackText.innerText = playlist[currentTrackIndex].title;
         }
 
-
-              function updateLiveDate() {
+        function updateLiveDate() {
             const dateElement = document.getElementById('liveDate');
             if (!dateElement) return;
 
@@ -602,65 +406,63 @@
             dateElement.innerText = `${day} ${month} // ${season}`;
         }
 
-        // Запускаем сразу при открытии и проверяем каждую секунду в фоне
         updateLiveDate();
         setInterval(updateLiveDate, 1000);
 
-     <!-- Слои для сезонного оформления -->
-    <div id="season-particles"></div>
-    <div id="season-ground"></div>
-
-    <script>
-        function applySeasonTheme() {
+                function applySeasonTheme() {
             const now = new Date();
-            const m = now.getMonth(); // 0 - Январь, 11 - Декабрь
+            const m = now.getMonth();
             
             let seasonClass = 'winter';
-            let particles = ['❄', '❅', '•'];
-            let particleColor = '#a2d2ff';
+            // Используем чистые типографские символы, которые 100% красятся в заданный цвет:
+            let particles = ['❄', '✦', '❈', '*'];
+            let particleColor = '#2563eb'; // Насыщенный синий цвет ручки
 
             if (m >= 2 && m <= 4) {
                 seasonClass = 'spring';
-                particles = ['🌸', '🌱', '✿'];
-                particleColor = '#ff8fa3';
+                particles = ['🌸', '✿', '❀'];
+                particleColor = '#ff4d6d';
             } else if (m >= 5 && m <= 7) {
                 seasonClass = 'summer';
-                particles = ['✨', '•', '🌼'];
-                particleColor = '#ffb703';
+                particles = ['✦', '•', '☀'];
+                particleColor = '#f59e0b';
             } else if (m >= 8 && m <= 10) {
                 seasonClass = 'autumn';
                 particles = ['🍂', '🍁', '🍃'];
-                particleColor = '#e76f51';
+                particleColor = '#ea580c';
             }
 
-            // Вешаем класс сезона на весь сайт
             document.body.className = seasonClass;
-
-            // Запускаем генератор падающих частиц
             const container = document.getElementById('season-particles');
-            setInterval(() => {
-                if (document.hidden) return; // Не спамим частицами, если вкладка свернута
+            if (!container) return;
 
+            function createParticle() {
                 const el = document.createElement('div');
                 el.className = 's-particle';
                 el.innerText = particles[Math.floor(Math.random() * particles.length)];
                 el.style.left = Math.random() * 100 + 'vw';
-                el.style.fontSize = (Math.random() * 12 + 10) + 'px';
+                el.style.fontSize = (Math.random() * 14 + 16) + 'px';
                 el.style.color = particleColor;
+                el.style.fontWeight = 'bold';
                 
-                const duration = Math.random() * 4 + 4; // падают плавно, 4-8 секунд
+                const duration = Math.random() * 4 + 4;
                 el.style.animationDuration = duration + 's';
 
                 container.appendChild(el);
                 setTimeout(() => el.remove(), duration * 1000);
-            }, 600);
+            }
+
+            // Сразу создаем 10 снежинок при запуске, чтобы не ждать
+            for (let i = 0; i < 10; i++) {
+                setTimeout(createParticle, i * 150);
+            }
+
+            // И запускаем постоянный снегопад каждые 400 мс
+            setInterval(createParticle, 400);
         }
 
         applySeasonTheme();
-    </script>    
 
     </script>
-    
 </body>
 </html>
-
